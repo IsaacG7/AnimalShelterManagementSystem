@@ -8,5 +8,8 @@ namespace AnimalShelterApplication.Application.Interfaces
     public interface IUserRepository
     {
         Task<bool> CreateUserAsync(User user);
+
+        // returns the database id of the user with this clerk id, or null if there isn't one
+        Task<int?> GetUserIdByClerkIdAsync(string clerkUserId);
     }
 }

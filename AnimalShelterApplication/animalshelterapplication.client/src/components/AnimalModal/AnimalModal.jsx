@@ -30,7 +30,7 @@ function AnimalModal({ animal, onClose, onAdopt}) {
 
                   <div className="animal-profile">
 
-                      <div className="animal=photo">
+                      <div className="animal-photo">
 
                           {animal.imageUrl ? (
                               <img

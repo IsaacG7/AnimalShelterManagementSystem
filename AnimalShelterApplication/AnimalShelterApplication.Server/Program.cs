@@ -1,4 +1,3 @@
-
 using AnimalShelterApplication.Application;
 using AnimalShelterApplication.Application.Interfaces;
 using AnimalShelterApplication.Infrastructure;
@@ -21,6 +20,9 @@ builder.Services.AddScoped<IAnimalRepository, AnimalRepository>();
 
 builder.Services.AddScoped<IUserService, UserService>();
 builder.Services.AddScoped<IUserRepository, UserRepository>();
+
+builder.Services.AddScoped<IAdoptionApplicationService, AdoptionApplicationService>();
+builder.Services.AddScoped<IAdoptionApplicationRepository, AdoptionApplicationRepository>();
 
 builder.Services.AddDbContext<AnimalShelterDbContext>(optionsBuilder =>
 {
