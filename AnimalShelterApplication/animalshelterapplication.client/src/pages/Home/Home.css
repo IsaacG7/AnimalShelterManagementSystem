@@ -2,6 +2,13 @@
     background-color: #FAF8F3;
 }
 
+.Home p {
+
+    display: grid;
+    place-items: center;
+
+}
+
 .card-Container {
 
     display: flex;

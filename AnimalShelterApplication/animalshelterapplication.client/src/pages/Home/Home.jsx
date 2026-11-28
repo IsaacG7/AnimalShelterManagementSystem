@@ -3,7 +3,7 @@ import Hero from '../../components/Hero/Hero';
 import Card from '../../components/Card/Card';
 import Footer from '../../components/Footer/Footer';
 import { useNavigate } from 'react-router-dom';
-import shelterDog from '../../assets/images.jpg';
+//import shelterDog from '../../assets/images.jpg';
 import HeroPhoto from '../../assets/Hero-image.jpg';
 import Carousel from '../../components/Carousel/Carousel';
 import { useEffect, useState } from 'react';
@@ -67,20 +67,31 @@ function Home() {
 
             </div>*/}
 
-            <Carousel heading="Meet Some of Our Animals!">
+            {loading ? (
 
-                {animals.map(animal => (
-                    <Card
-                        key={animal.id}
-                        title={animal.name}
-                        description={`${animal.species} | ${animal.breed} | ${animal.gender}`}
-                        buttonText="See Our Animals!"
-                        onAction={() => navigate('/Adopt')}
-                    />
-                ))}
-                
+                <p>Loading animals...</p>
+            ) : error ? (
+                <p>{error}</p>
+            ) : animals.length === 0 ? (
+                <p>No Animals are currently available for adoption.</p>
+            ) : (
 
-            </Carousel>
+                <Carousel heading="Meet Some of Our Animals!">
+
+                    {animals.map(animal => (
+                        <Card
+                            key={animal.id}
+                            title={animal.name}
+                            description={`${animal.species} | ${animal.breed} | ${animal.gender}`}
+                            buttonText="See Our Animals!"
+                            onAction={() => navigate('/Adopt')}
+                        />
+                    ))}
+
+
+                </Carousel>
+
+            )}
 
             <Footer
                 footerTitle3="title 3"
