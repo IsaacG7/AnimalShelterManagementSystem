@@ -15,6 +15,10 @@ jobs:
     permissions:
       contents: read #This is required for actions/checkout
 
+    # Vite reads this variable while it builds the React app and copies the value into the JavaScript
+    env:
+      VITE_CLERK_PUBLISHABLE_KEY: ${{ secrets.VITE_CLERK_PUBLISHABLE_KEY }}
+
     steps:
       - uses: actions/checkout@v4
 
@@ -64,4 +68,3 @@ jobs:
           app-name: 'AnimalShelter'
           slot-name: 'Production'
           package: .
-          
