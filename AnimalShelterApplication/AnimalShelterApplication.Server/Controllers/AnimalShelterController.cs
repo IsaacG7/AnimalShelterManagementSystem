@@ -1,3 +1,4 @@
+using AnimalShelterApplication.Application;
 using AnimalShelterApplication.Application.Interfaces;
 using AnimalShelterApplication.Domain.Models;
 using AnimalShelterApplication.Server.DTOs;
@@ -8,16 +9,18 @@ namespace AnimalShelterApplication.Server.Controllers
 {
     [ApiController]
     [Route("api/[controller]")]
-    public class  AnimalShelterController : ControllerBase
+    public class AnimalShelterController : ControllerBase
     {
         private readonly IAnimalService _animalService;
         private readonly IUserService _userService;
+        private readonly IAdoptionApplicationService _applicationService;
 
-      public AnimalShelterController(IAnimalService animalService,IUserService user)
-      {
+        public AnimalShelterController(IAnimalService animalService, IUserService user, IAdoptionApplicationService applicationService)
+        {
             _animalService = animalService;
             _userService = user;
-      }
+            _applicationService = applicationService;
+        }
 
 
         [Authorize]
@@ -32,14 +35,49 @@ namespace AnimalShelterApplication.Server.Controllers
             }
 
             User user = MapToUser(newUser);
-            
+
             user.ClerkUserId = clerkUserId;
 
             var wasAdded = await _userService.AddUserAsync(user);
             if (wasAdded)
             {
                 return Ok();
-            }else
+            }
+            else
+            {
+                return BadRequest();
+            }
+        }
+
+
+        [Authorize]
+        [HttpPost("AdptApplication")]
+        public async Task<ActionResult> CreateAdoptionApplicationAsync(NewAdoptionApplication newApplication)
+        {
+            // the user comes from the token, never from the request body
+            var clerkUserId = User.FindFirst("sub")?.Value;
+
+            if (string.IsNullOrEmpty(clerkUserId))
+            {
+                return Unauthorized();
+            }
+
+            // 409 Conflict tells the client the request was fine but clashes with existing data
+            var alreadyApplied = await _applicationService.HasAlreadyAppliedAsync(clerkUserId, newApplication.AnimalId);
+
+            if (alreadyApplied)
+            {
+                return Conflict();
+            }
+
+            AdoptionApplication application = MapToAdoptionApplication(newApplication);
+
+            var wasSubmitted = await _applicationService.SubmitApplicationAsync(clerkUserId, application);
+            if (wasSubmitted)
+            {
+                return Ok();
+            }
+            else
             {
                 return BadRequest();
             }
@@ -105,6 +143,32 @@ namespace AnimalShelterApplication.Server.Controllers
                 DateOfBirth = newUser.DateOfBirth,
                 Email = newUser.Email,
             };
+        }
+
+        private AdoptionApplication MapToAdoptionApplication(NewAdoptionApplication newApplication)
+        {
+            var application = new AdoptionApplication
+            {
+                AnimalId = newApplication.AnimalId,
+                YearsOfPetExperience = newApplication.YearsOfPetExperience,
+                HomeType = newApplication.HomeType,
+                NumOfHomeOccupants = newApplication.NumOfHomeOccupants
+            };
+
+            foreach (var pet in newApplication.CurrentOwnedPets)
+            {
+                var ownedPet = new ApplicantsOwnedPet
+                {
+                    Name = pet.Name,
+                    Breed = pet.Breed,
+                    Gender = pet.Gender,
+                    DateOfBirth = pet.DateOfBirth
+                };
+
+                application.CurrentPets.Add(ownedPet);
+            }
+
+            return application;
         }
     }
 }

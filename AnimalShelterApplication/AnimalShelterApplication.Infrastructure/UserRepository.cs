@@ -11,7 +11,7 @@ using System.Text;
 
 namespace AnimalShelterApplication.Infrastructure
 {
-    public class UserRepository :IUserRepository
+    public class UserRepository : IUserRepository
     {
         private AnimalShelterDbContext _dbContext;
         private ILogger<UserRepository> _logger;
@@ -43,7 +43,22 @@ namespace AnimalShelterApplication.Infrastructure
             }
         }
 
-        private UserEntity MapDomainUserToEntity(User user) {
+        public async Task<int?> GetUserIdByClerkIdAsync(string clerkUserId)
+        {
+            var userEntity = await _dbContext.Users
+                .AsNoTracking()
+                .FirstOrDefaultAsync(u => u.ClerkUserId == clerkUserId);
+
+            if (userEntity == null)
+            {
+                return null;
+            }
+
+            return userEntity.UserId;
+        }
+
+        private UserEntity MapDomainUserToEntity(User user)
+        {
 
             return new UserEntity
             {
