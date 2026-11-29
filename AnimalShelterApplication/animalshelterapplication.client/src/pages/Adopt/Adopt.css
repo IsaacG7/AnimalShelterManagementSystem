@@ -16,9 +16,8 @@
 }
 
 .animal-content {
-
+    padding-top: 10px;
     min-width: 0;
-
 }
 
 .animal-list {
@@ -33,7 +32,6 @@
 @media (max-width: 900px) {
 
     .adopt-content {
-
         grid-template-columns: 200px minmax(0, 1fr);
         gap: 16px;
 

@@ -8,5 +8,7 @@ namespace AnimalShelterApplication.Application.Interfaces
 
         // true if this user already has a pending or approved application for this animal
         Task<bool> ApplicationExistsAsync(int adopterUserId, int animalId);
+
+        Task<List<AdoptionApplication>> GetApplicationsByUserIdAsync(int adopterUserId);
     }
 }

@@ -11,5 +11,8 @@ namespace AnimalShelterApplication.Application.Interfaces
 
         // returns the database id of the user with this clerk id, or null if there isn't one
         Task<int?> GetUserIdByClerkIdAsync(string clerkUserId);
+
+        // true if the user with this clerk id is in the admin group
+        Task<bool> IsAdminAsync(string clerkUserId);
     }
 }

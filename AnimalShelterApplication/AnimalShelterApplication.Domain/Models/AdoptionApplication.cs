@@ -10,6 +10,10 @@ namespace AnimalShelterApplication.Domain.Models
         public int Id { get; set; }
         public int AdopterUserId { get; set; }
         public int AnimalId { get; set; }
+
+        // only filled in when we read applications back so the page can show the animal name
+        public string AnimalName { get; set; }
+
         public AdptApplicationStatus ApplicationStatus { get; set; }
         public DateOnly ApplicationSubmissionDate { get; set; }
         public int YearsOfPetExperience { get; set; }

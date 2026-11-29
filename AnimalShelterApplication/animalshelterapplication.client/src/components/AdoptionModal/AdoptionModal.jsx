@@ -1,7 +1,7 @@
 import './AdoptionModal.css';
 import { useState } from 'react';
 import { useAuth } from '@clerk/react';
-import CreateAdoptionApplicationAsync from '../../services/AdoptionApplicationService';
+import {CreateAdoptionApplicationAsync} from '../../services/AdoptionApplicationService';
 
 function AdoptionModal({ animal, onClose }) {
 

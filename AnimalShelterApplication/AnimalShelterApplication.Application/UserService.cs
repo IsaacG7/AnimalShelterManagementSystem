@@ -19,9 +19,20 @@ namespace AnimalShelterApplication.Application
         {
             var result = await _repo.CreateUserAsync(user);
 
-            return result ;
+            return result;
 
 
+        }
+
+        public async Task<bool> IsAdminAsync(string clerkUserId)
+        {
+            // no clerk id means nobody is signed in so they cannot be an admin
+            if (string.IsNullOrEmpty(clerkUserId))
+            {
+                return false;
+            }
+
+            return await _repo.IsAdminAsync(clerkUserId);
         }
     }
 }

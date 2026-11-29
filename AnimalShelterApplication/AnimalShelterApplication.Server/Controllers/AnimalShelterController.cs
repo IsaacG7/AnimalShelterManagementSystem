@@ -1,4 +1,3 @@
-using AnimalShelterApplication.Application;
 using AnimalShelterApplication.Application.Interfaces;
 using AnimalShelterApplication.Domain.Models;
 using AnimalShelterApplication.Server.DTOs;
@@ -84,49 +83,28 @@ namespace AnimalShelterApplication.Server.Controllers
         }
 
 
+        [Authorize]
+        [HttpGet("MyAdptApplications")]
+        public async Task<ActionResult<List<AdoptionApplication>>> GetMyApplicationsAsync()
+        {
+            // the user comes from the token so people can only ever see their own applications
+            var clerkUserId = User.FindFirst("sub")?.Value;
+
+            if (string.IsNullOrEmpty(clerkUserId))
+            {
+                return Unauthorized();
+            }
+
+            var applications = await _applicationService.GetUserApplicationsAsync(clerkUserId);
+            return Ok(applications);
+        }
+
+
         [HttpGet("Animals")]
         public async Task<ActionResult<List<Animal>>> GetAnimalsAsync()
         {
             var animals = await _animalService.GetAllAnimalsAsync();
             return Ok(animals);
-
-            //{
-            //    new Animal
-            //    {
-            //        Id = 1,
-            //        Name = "Bently",
-            //        Species = "Dog",
-            //        Breed = "Corgi",
-            //        Gender = "Male",
-            //        Weight = 39.2f,
-            //        DateOfBirth = new DateOnly(2026, 5, 10),
-            //        Description = "A friendly and energetic dog who loves playing fetch."
-            //    },
-
-            //    new Animal
-            //    {
-            //        Id = 2,
-            //        Name = "Luna",
-            //        Species = "Cat",
-            //        Breed = "Domestic Shorthair",
-            //        Gender = "Female",
-            //        Weight = 5,
-            //        DateOfBirth = new DateOnly(2023, 2, 15),
-            //        Description = "A gentle cat who enjoys cuddles and sunny windowsills."
-            //    },
-
-            //    new Animal
-            //    {
-            //        Id = 3,
-            //        Name = "Max",
-            //        Species = "Dog",
-            //        Breed = "German Shepherd",
-            //        Gender = "Male",
-            //        Weight = 80,
-            //        DateOfBirth = new DateOnly(2021, 8, 20),
-            //        Description = "An intelligent and loyal dog looking for a loving home."
-            //    }
-            //};
 
         }
 

@@ -5,11 +5,17 @@ using AnimalShelterApplication.Infrastructure.Data;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.IdentityModel.Tokens;
+using System.Text.Json.Serialization;
 
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
-builder.Services.AddControllers();
+builder.Services.AddControllers()
+    .AddJsonOptions(options =>
+    {
+        // send enums to the client as text like Pending instead of numbers like 0
+        options.JsonSerializerOptions.Converters.Add(new JsonStringEnumConverter());
+    });
 
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
@@ -46,6 +52,22 @@ builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
 var app = builder.Build();
+
+// warm up the database when the app starts so the first visitor does not have to wait
+// the first connection has to get an azure token and build the entity framework model and that takes a while
+using (var scope = app.Services.CreateScope())
+{
+    try
+    {
+        var dbContext = scope.ServiceProvider.GetRequiredService<AnimalShelterDbContext>();
+        await dbContext.Animals.AsNoTracking().AnyAsync();
+    }
+    catch (Exception ex)
+    {
+        // a failed warm up must never stop the app from starting
+        app.Logger.LogWarning(ex, "Database warm up failed.");
+    }
+}
 
 app.UseDefaultFiles();
 app.MapStaticAssets();

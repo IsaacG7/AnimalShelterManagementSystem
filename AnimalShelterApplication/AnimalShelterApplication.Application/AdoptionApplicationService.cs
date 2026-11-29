@@ -60,5 +60,19 @@ namespace AnimalShelterApplication.Application
 
             return await _applicationRepo.ApplicationExistsAsync(userId.Value, animalId);
         }
+
+        public async Task<List<AdoptionApplication>> GetUserApplicationsAsync(string clerkUserId)
+        {
+            // turn the clerk id from the token into our own database user id
+            var userId = await _userRepo.GetUserIdByClerkIdAsync(clerkUserId);
+
+            // no user record means no applications so send back an empty list
+            if (userId == null)
+            {
+                return new List<AdoptionApplication>();
+            }
+
+            return await _applicationRepo.GetApplicationsByUserIdAsync(userId.Value);
+        }
     }
 }

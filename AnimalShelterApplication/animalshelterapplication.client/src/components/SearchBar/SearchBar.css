@@ -1,5 +1,4 @@
 .search-bar {
-
     display: flex;
     align-items: center;
     box-sizing: border-box;
@@ -9,14 +8,8 @@
     border-radius: 12px;
     background-color: var(--color-bg);
     gap: 12px;
-
 }
 
-.search-icon {
-
-    font-size: 20px;
-
-}
 
 .search-bar input {
 
