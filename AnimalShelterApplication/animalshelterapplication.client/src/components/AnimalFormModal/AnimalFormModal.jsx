@@ -1,7 +1,7 @@
 import './AnimalFormModal.css';
 import { useState } from 'react';
 import { useAuth } from '@clerk/react';
-import { createAnimal, updateAnimal } from '../../services/adminService';
+import { createAnimal, updateAnimal } from '../../services/AdminService';
 
 // one form for both adding and editing
 // when animal is null we are adding a new animal and otherwise we are editing that animal
