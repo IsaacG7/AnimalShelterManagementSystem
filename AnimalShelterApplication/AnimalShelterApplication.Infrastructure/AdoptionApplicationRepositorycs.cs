@@ -36,6 +36,103 @@ namespace AnimalShelterApplication.Infrastructure
                 return false;
             }
         }
+        public async Task<List<AdoptionApplication>> GetAllApplicationsAsync()
+        {
+            var applicationEntities = await _dbContext.AdoptionApplications
+                .AsNoTracking()
+                .Include(a => a.CurrentOwnedPets)
+                .OrderByDescending(a => a.ApplicationId)
+                .ToListAsync();
+
+            var userIds = applicationEntities
+                .Select(a => a.AdopterUserId)
+                .Distinct()
+                .ToList();
+
+            var animalIds = applicationEntities
+                .Select(a => a.AnimalId)
+                .Distinct()
+                .ToList();
+
+            var users = await _dbContext.Users
+                .AsNoTracking()
+                .Where(u => userIds.Contains(u.UserId))
+                .ToListAsync();
+
+            var animals = await _dbContext.Animals
+                .AsNoTracking()
+                .Where(a => animalIds.Contains(a.AnimalId))
+                .ToListAsync();
+
+            var applications = new List<AdoptionApplication>();
+
+            foreach (var entity in applicationEntities)
+            {
+                var application = MapEntityToDomainApplication(entity);
+
+                var user = users.FirstOrDefault(
+                    u => u.UserId == entity.AdopterUserId);
+
+                var animal = animals.FirstOrDefault(
+                    a => a.AnimalId == entity.AnimalId);
+
+                // These are additional response details, not database columns.
+                application.Applicant = user == null
+                    ? null
+                    : new User
+                    {
+                        Id = user.UserId,
+                        FirstName = user.FirstName,
+                        LastName = user.LastName,
+                        Email = user.Email,
+                        PhoneNumber = user.PhoneNumber
+                    };
+
+                application.AnimalName = animal?.Name;
+
+                applications.Add(application);
+            }
+
+            return applications;
+        }
+
+        public async Task<bool> UpdateApplicationStatusAsync(
+    int applicationId,
+    AdptApplicationStatus status)
+        {
+            await using var transaction = await _dbContext.Database.BeginTransactionAsync();
+
+            try
+            {
+                var application = await _dbContext.AdoptionApplications
+                    .FirstOrDefaultAsync(a => a.ApplicationId == applicationId);
+
+                if (application == null)
+                {
+                    return false;
+                }
+
+                application.ApplicationStatus = status;
+
+                await _dbContext.SaveChangesAsync();
+
+                await UpdateAnimalStatusFromApplicationsAsync(application.AnimalId);
+
+                await _dbContext.SaveChangesAsync();
+
+                await transaction.CommitAsync();
+
+                return true;
+            }
+            catch (DbUpdateException ex)
+            {
+                await transaction.RollbackAsync();
+
+                _logger.LogError(ex, "Failed to update adoption application status.");
+
+                return false;
+            }
+        }
 
         public async Task<bool> ApplicationExistsAsync(int adopterUserId, int animalId)
         {
@@ -46,6 +143,36 @@ namespace AnimalShelterApplication.Infrastructure
                             && a.AnimalId == animalId
                             && a.ApplicationStatus != AdptApplicationStatus.Denied);
         }
+
+        private async Task UpdateAnimalStatusFromApplicationsAsync(int animalId)
+        {
+            var statuses = await _dbContext.AdoptionApplications
+                .Where(a => a.AnimalId == animalId)
+                .Select(a => a.ApplicationStatus)
+                .ToListAsync();
+
+            var animal = await _dbContext.Animals
+                .FirstOrDefaultAsync(a => a.AnimalId == animalId);
+
+            if (animal == null)
+            {
+                return;
+            }
+
+            if (statuses.Contains(AdptApplicationStatus.Approved))
+            {
+                animal.Status = AnimalAdptStatus.Adopted;
+            }
+            else if (statuses.Contains(AdptApplicationStatus.Pending))
+            {
+                animal.Status = AnimalAdptStatus.Pending;
+            }
+            else
+            {
+                animal.Status = AnimalAdptStatus.Available;
+            }
+        }
+
 
         public async Task<List<AdoptionApplication>> GetApplicationsByUserIdAsync(int adopterUserId)
         {
@@ -120,6 +247,48 @@ namespace AnimalShelterApplication.Infrastructure
 
             return applicationEntity;
         }
+
+
+        public async Task<bool> DeleteApplicationAsync(int applicationId)
+        {
+            await using var transaction = await _dbContext.Database.BeginTransactionAsync();
+
+            try
+            {
+                var application = await _dbContext.AdoptionApplications
+                    .FirstOrDefaultAsync(a => a.ApplicationId == applicationId);
+
+                if (application == null)
+                {
+                    return false;
+                }
+
+                int animalId = application.AnimalId;
+
+                _dbContext.AdoptionApplications.Remove(application);
+
+                await _dbContext.SaveChangesAsync();
+
+                // Recalculate the animal's status after removing the application.
+                await UpdateAnimalStatusFromApplicationsAsync(animalId);
+
+                await _dbContext.SaveChangesAsync();
+
+                await transaction.CommitAsync();
+
+                return true;
+            }
+            catch (DbUpdateException ex)
+            {
+                await transaction.RollbackAsync();
+
+                _logger.LogError(ex, "Failed to delete adoption application.");
+
+                return false;
+            }
+        }
+
+
 
         private AdoptionApplication MapEntityToDomainApplication(AdoptionApplicationEntity applicationEntity)
         {

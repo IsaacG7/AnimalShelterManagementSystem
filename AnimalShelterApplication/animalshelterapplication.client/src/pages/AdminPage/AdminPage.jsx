@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react';
 import { useAuth } from '@clerk/react';
 import { getIsAdmin } from '../../services/AdminService';
 import AdminAnimals from '../../components/AdminAnimals/AdminAnimals';
-
+import AdminApplications from '../../components/AdminApplications/AdminApplications';
 function AdminPage() {
 
     const { getToken, isSignedIn, isLoaded } = useAuth();
@@ -52,17 +52,25 @@ function AdminPage() {
             ) : (
 
                 <>
-                    <div className="admin-tabs">
+                                    <div className="admin-tabs">
 
-                        <button
-                            className={`admin-tab ${activeTab === 'animals' ? 'active' : ''}`}
-                            onClick={() => setActiveTab('animals')}>
-                            Animals
-                        </button>
+                                        <button
+                                            className={`admin-tab ${activeTab === 'animals' ? 'active' : ''}`}
+                                            onClick={() => setActiveTab('animals')}>
+                                            Animals
+                                        </button>
 
-                    </div>
+                                        <button
+                                            className={`admin-tab ${activeTab === 'applications' ? 'active' : ''}`}
+                                            onClick={() => setActiveTab('applications')}>
+                                            Applications
+                                        </button>
 
-                    {activeTab === 'animals' && <AdminAnimals />}
+                                    </div>
+
+                                    {activeTab === 'animals' && <AdminAnimals />}
+
+                                    {activeTab === 'applications' && <AdminApplications />}
                 </>
 
             )}
