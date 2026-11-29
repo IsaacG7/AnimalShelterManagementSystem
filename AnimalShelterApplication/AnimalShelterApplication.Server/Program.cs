@@ -1,3 +1,4 @@
+
 using AnimalShelterApplication.Application;
 using AnimalShelterApplication.Application.Interfaces;
 using AnimalShelterApplication.Infrastructure;
@@ -21,7 +22,6 @@ builder.Services.AddControllers()
 builder.Services.AddOpenApi();
 
 builder.Services.AddScoped<IAnimalService, AnimalService>();
-
 builder.Services.AddScoped<IAnimalRepository, AnimalRepository>();
 
 builder.Services.AddScoped<IUserService, UserService>();
@@ -29,6 +29,10 @@ builder.Services.AddScoped<IUserRepository, UserRepository>();
 
 builder.Services.AddScoped<IAdoptionApplicationService, AdoptionApplicationService>();
 builder.Services.AddScoped<IAdoptionApplicationRepository, AdoptionApplicationRepository>();
+
+// favorites services and repositories
+builder.Services.AddScoped<IFavoritedAnimalsService, FavoritedAnimalsService>();
+builder.Services.AddScoped<IFavoritedAnimalsRepository, FavoritedAnimalsRepository>();
 
 builder.Services.AddDbContext<AnimalShelterDbContext>(optionsBuilder =>
 {

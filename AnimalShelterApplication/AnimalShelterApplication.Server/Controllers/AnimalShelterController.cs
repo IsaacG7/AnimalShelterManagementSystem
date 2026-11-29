@@ -1,3 +1,4 @@
+
 using AnimalShelterApplication.Application.Interfaces;
 using AnimalShelterApplication.Domain.Models;
 using AnimalShelterApplication.Server.DTOs;
@@ -13,12 +14,18 @@ namespace AnimalShelterApplication.Server.Controllers
         private readonly IAnimalService _animalService;
         private readonly IUserService _userService;
         private readonly IAdoptionApplicationService _applicationService;
+        private readonly IFavoritedAnimalsService _favoriteService;
 
-        public AnimalShelterController(IAnimalService animalService, IUserService user, IAdoptionApplicationService applicationService)
+        public AnimalShelterController(
+            IAnimalService animalService,
+            IUserService user,
+            IAdoptionApplicationService applicationService,
+            IFavoritedAnimalsService favoriteService)
         {
             _animalService = animalService;
             _userService = user;
             _applicationService = applicationService;
+            _favoriteService = favoriteService;
         }
 
 
@@ -100,14 +107,83 @@ namespace AnimalShelterApplication.Server.Controllers
         }
 
 
+        // retrieves all animals favorited by the signed in user
+        [Authorize]
+        [HttpGet("MyFavoriteAnimals")]
+        public async Task<ActionResult<List<Animal>>> GetMyFavoriteAnimalsAsync()
+        {
+            // the user comes from the token so people can only see their own favorites
+            var clerkUserId = User.FindFirst("sub")?.Value;
+
+            if (string.IsNullOrEmpty(clerkUserId))
+            {
+                return Unauthorized();
+            }
+
+            var favoriteAnimals = await _favoriteService.GetUserFavoriteAnimalsAsync(clerkUserId);
+
+            return Ok(favoriteAnimals);
+        }
+
+
+        // adds an animal to the signed in user's favorites
+        [Authorize]
+        [HttpPost("MyFavoriteAnimals/{animalId:int}")]
+        public async Task<ActionResult> AddFavoriteAnimalAsync(int animalId)
+        {
+            // get the user from the token instead of trusting the client
+            var clerkUserId = User.FindFirst("sub")?.Value;
+
+            if (string.IsNullOrEmpty(clerkUserId))
+            {
+                return Unauthorized();
+            }
+
+            var wasAdded = await _favoriteService.AddFavoriteAnimalAsync(clerkUserId, animalId);
+
+            if (wasAdded)
+            {
+                return Ok();
+            }
+            else
+            {
+                return Conflict("Animal could not be added to favorites.");
+            }
+        }
+
+
+        // removes an animal from the signed in user's favorites
+        [Authorize]
+        [HttpDelete("MyFavoriteAnimals/{animalId:int}")]
+        public async Task<ActionResult> RemoveFavoriteAnimalAsync(int animalId)
+        {
+            // get the user from the token instead of trusting the client
+            var clerkUserId = User.FindFirst("sub")?.Value;
+
+            if (string.IsNullOrEmpty(clerkUserId))
+            {
+                return Unauthorized();
+            }
+
+            var wasRemoved = await _favoriteService.RemoveFavoriteAnimalAsync(clerkUserId, animalId);
+
+            if (wasRemoved)
+            {
+                return Ok();
+            }
+            else
+            {
+                return NotFound();
+            }
+        }
+
+
         [HttpGet("Animals")]
         public async Task<ActionResult<List<Animal>>> GetAnimalsAsync()
         {
             var animals = await _animalService.GetAllAnimalsAsync();
             return Ok(animals);
-
         }
-
 
 
         private User MapToUser(NewUser newUser)
@@ -122,6 +198,7 @@ namespace AnimalShelterApplication.Server.Controllers
                 Email = newUser.Email,
             };
         }
+
 
         private AdoptionApplication MapToAdoptionApplication(NewAdoptionApplication newApplication)
         {

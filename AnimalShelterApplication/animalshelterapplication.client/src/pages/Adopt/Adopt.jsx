@@ -1,3 +1,4 @@
+
 import './Adopt.css';
 import Card from '../../components/Card/Card';
 import SearchBar from '../../components/SearchBar/SearchBar';
@@ -11,17 +12,22 @@ import {
     filterByAge,
     filterBySize
 } from '../../services/applyFilters';
-import { getAnimals } from '../../services/getAnimals'; 
-import { useEffect, useState } from 'react'; 
+import { getAnimals } from '../../services/getAnimals';
+import { getMyFavoriteAnimals } from '../../services/FavoriteAnimalsService';
+import { useEffect, useState } from 'react';
+import { useAuth } from '@clerk/react';
+
 function Adopt() {
+    const { getToken, isSignedIn } = useAuth();
+
     const [animals, setAnimals] = useState([]);
     const [displayAnimals, setDisplayAnimals] = useState([]);
+    const [favoriteAnimalIds, setFavoriteAnimalIds] = useState(new Set());
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
     const [isAnimalModalOpen, setIsAnimalModalOpen] = useState(false);
     const [isAdoptionModalOpen, setIsAdoptionModalOpen] = useState(false);
     const [displayAnimal, setDisplayAnimal] = useState(null);
-       
 
     useEffect(() => {
         async function fetchAnimals() {
@@ -40,14 +46,56 @@ function Adopt() {
                 setLoading(false);
             }
         }
+
         fetchAnimals();
     }, []);
 
-    
+    // Load the user's favorites once when signed in
+    useEffect(() => {
+        async function fetchFavorites() {
+            if (!isSignedIn) {
+                setFavoriteAnimalIds(new Set());
+                return;
+            }
 
+            try {
+                const token = await getToken();
+                const favorites = await getMyFavoriteAnimals(token);
+
+                setFavoriteAnimalIds(
+                    new Set(favorites.map(animal => animal.id))
+                );
+            } catch (error) {
+                console.error('Unable to load favorites:', error);
+            }
+        }
+
+        fetchFavorites();
+
+        // Listen for favorite changes from the account panel
+        window.addEventListener('favorites-updated', fetchFavorites);
+
+        return () => {
+            window.removeEventListener('favorites-updated', fetchFavorites);
+        };
+    }, [isSignedIn, getToken]);
+
+    // Update favorite state immediately when the modal changes it
+    function handleFavoriteChange(animalId, isFavorite) {
+        setFavoriteAnimalIds(previous => {
+            const updated = new Set(previous);
+
+            if (isFavorite) {
+                updated.add(animalId);
+            } else {
+                updated.delete(animalId);
+            }
+
+            return updated;
+        });
+    }
 
     function applyFilters() {
-
         let filteredAnimals = [...animals];
 
         const selectedSpecies = getSelectedFilters(['species-dog', 'species-cat']);
@@ -76,16 +124,15 @@ function Adopt() {
                         return null;
                 }
             }).filter(range => range !== null);
-            filteredAnimals = filterByAge(filteredAnimals, ageRanges);
 
+            filteredAnimals = filterByAge(filteredAnimals, ageRanges);
         }
 
         if (selectedSizes) {
-            filteredAnimals = filterBySize(filteredAnimals, selectedSizes)
+            filteredAnimals = filterBySize(filteredAnimals, selectedSizes);
         }
 
         setDisplayAnimals(filteredAnimals);
-
     }
 
     function handleAnimalClick(animal) {
@@ -97,49 +144,45 @@ function Adopt() {
         setIsAnimalModalOpen(false);
     }
 
-
     return (
-    
         <main className="Adopt">
-
-            <SearchBar/>
+            <SearchBar />
 
             <div className="adopt-content">
-
                 <AnimalFilters onFilterChange={applyFilters} />
 
                 <div className="animal-content">
-
-                {loading ? (
-                    <p>Loading animals...</p>
-                ) : error ? (
-                    <p>{error}</p>
-                ) : animals.length === 0 ? (
-                    <p>No Animals are currently available for adoption.</p>
-                ) : (
-
-                    <div className="animal-list">
-
-                        {displayAnimals.map(displayAnimal => (
-                            <Card
-                                key={displayAnimal.id}
-                                title={displayAnimal.name}
-                                description={`${displayAnimal.species} | ${displayAnimal.breed} | ${displayAnimal.gender}`}
-                                buttonText="Meet Me"
-                                onAction={() => handleAnimalClick(displayAnimal)}
-                                imageUrl={displayAnimal.imageUrl }
-                            />
-                        ))}
-                    </div>
+                    {loading ? (
+                        <p>Loading animals...</p>
+                    ) : error ? (
+                        <p>{error}</p>
+                    ) : animals.length === 0 ? (
+                        <p>No Animals are currently available for adoption.</p>
+                    ) : (
+                        <div className="animal-list">
+                            {displayAnimals.map(displayAnimal => (
+                                <Card
+                                    key={displayAnimal.id}
+                                    title={displayAnimal.name}
+                                    description={`${displayAnimal.species} | ${displayAnimal.breed} | ${displayAnimal.gender}`}
+                                    buttonText="Meet Me"
+                                    onAction={() => handleAnimalClick(displayAnimal)}
+                                    imageUrl={displayAnimal.imageUrl}
+                                    status={displayAnimal.status}
+                                />
+                            ))}
+                        </div>
                     )}
                 </div>
-
             </div>
+
             {isAnimalModalOpen && (
                 <AnimalModal
                     animal={displayAnimal}
                     onClose={handleAnimalClose}
                     onAdopt={() => setIsAdoptionModalOpen(true)}
+                    isFavorite={favoriteAnimalIds.has(displayAnimal?.id)}
+                    onFavoriteChange={handleFavoriteChange}
                 />
             )}
 
@@ -150,9 +193,7 @@ function Adopt() {
                 />
             )}
         </main>
-    
     );
-
 }
 
 export default Adopt;
