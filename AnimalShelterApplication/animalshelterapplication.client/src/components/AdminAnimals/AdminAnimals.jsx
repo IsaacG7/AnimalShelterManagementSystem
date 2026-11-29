@@ -2,7 +2,7 @@ import './AdminAnimals.css';
 import { useEffect, useState } from 'react';
 import { useAuth } from '@clerk/react';
 import { getAnimals } from '../../services/getAnimals';
-import { updateAnimalStatus, deleteAnimal } from '../../services/adminService';
+import { updateAnimalStatus, deleteAnimal } from '../../services/AdminService';
 import AnimalFormModal from '../AnimalFormModal/AnimalFormModal';
 
 function AdminAnimals() {
