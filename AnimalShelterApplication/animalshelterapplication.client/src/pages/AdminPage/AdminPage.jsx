@@ -1,7 +1,7 @@
 import './AdminPage.css';
 import { useEffect, useState } from 'react';
 import { useAuth } from '@clerk/react';
-import { getIsAdmin } from '../../services/adminService';
+import { getIsAdmin } from '../../services/AdminService';
 import AdminAnimals from '../../components/AdminAnimals/AdminAnimals';
 
 function AdminPage() {
