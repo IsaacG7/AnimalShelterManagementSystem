@@ -60,7 +60,31 @@ namespace AnimalShelterApplication.Application
 
             return await _applicationRepo.ApplicationExistsAsync(userId.Value, animalId);
         }
+        public async Task<List<AdoptionApplication>> GetAllApplicationsAsync()
+        {
+            return await _applicationRepo.GetAllApplicationsAsync();
+        }
 
+
+        public async Task<bool> DeleteApplicationAsync(int applicationId)
+        {
+            return await _applicationRepo.DeleteApplicationAsync(applicationId);
+        }
+
+
+
+        public async Task<bool> UpdateApplicationStatusAsync(
+            int applicationId,
+            AdptApplicationStatus status)
+        {
+            if (!Enum.IsDefined(typeof(AdptApplicationStatus), status))
+            {
+                return false;
+            }
+
+            return await _applicationRepo.UpdateApplicationStatusAsync(
+                applicationId, status);
+        }
         public async Task<List<AdoptionApplication>> GetUserApplicationsAsync(string clerkUserId)
         {
             // turn the clerk id from the token into our own database user id

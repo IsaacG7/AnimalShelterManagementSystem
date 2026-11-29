@@ -1,0 +1,66 @@
+
+.admin-applications-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+}
+
+    .admin-applications-toolbar h2 {
+        margin: 0;
+        color: var(--color-primary-dark);
+    }
+
+.application-status {
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.application-status-pending {
+    background-color: #FFF2D6;
+    color: #946200;
+}
+
+.application-status-approved {
+    background-color: #DDF1E3;
+    color: #28643A;
+}
+
+.application-status-denied {
+    background-color: #F9E0E0;
+    color: #A12D2D;
+}
+
+.application-details {
+    padding: 16px;
+    background-color: var(--color-surface);
+    border-radius: 8px;
+}
+
+    .application-details h3 {
+        margin: 16px 0 8px;
+        color: var(--color-primary-dark);
+        font-size: 16px;
+    }
+
+        .application-details h3:first-child {
+            margin-top: 0;
+        }
+
+    .application-details p {
+        margin: 6px 0;
+        font-size: 14px;
+    }
+
+    .application-details ul {
+        padding-left: 20px;
+        margin-bottom: 0;
+    }
+
+    .application-details li {
+        margin: 6px 0;
+        font-size: 14px;
+    }

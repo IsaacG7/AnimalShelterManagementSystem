@@ -49,3 +49,32 @@ export async function updateAnimalStatus(animalId, status, token) {
 export async function deleteAnimal(animalId, token) {
     return await sendAdminRequest(`/api/Admin/Animals/${animalId}`, 'DELETE', token);
 }
+// retrieves every adoption application for the admin
+export async function getAllApplications(token) {
+    const response = await sendAdminRequest(
+        '/api/Admin/Applications',
+        'GET',
+        token
+    );
+
+    return await response.json();
+}
+
+// changes the status of an adoption application
+export async function updateApplicationStatus(applicationId, status, token) {
+    return await sendAdminRequest(
+        `/api/Admin/Applications/${applicationId}/Status`,
+        'PUT',
+        token,
+        { status: status }
+    );
+}
+
+// deletes an adoption application
+export async function deleteApplication(applicationId, token) {
+    return await sendAdminRequest(
+        `/api/Admin/Applications/${applicationId}`,
+        'DELETE',
+        token
+    );
+}
