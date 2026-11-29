@@ -7,5 +7,7 @@ namespace AnimalShelterApplication.Application.Interfaces
         Task<bool> SubmitApplicationAsync(string clerkUserId, AdoptionApplication application);
 
         Task<bool> HasAlreadyAppliedAsync(string clerkUserId, int animalId);
+
+        Task<List<AdoptionApplication>> GetUserApplicationsAsync(string clerkUserId);
     }
 }

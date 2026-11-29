@@ -1,0 +1,70 @@
+.my-applications-panel {
+    color: var(--color-text);
+}
+
+.applications-title {
+    margin: 0 0 16px 0;
+    font-size: 1.25rem;
+    color: var(--color-primary-dark);
+}
+
+.application-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.application-card {
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+    padding: 14px;
+}
+
+.application-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 8px;
+}
+
+    .application-card-header h3 {
+        margin: 0;
+        font-size: 1.1rem;
+        color: var(--color-primary-dark);
+    }
+
+.application-card p {
+    margin: 4px 0;
+    font-size: 14px;
+    line-height: 1.4;
+}
+
+/*Status badge*/
+.application-status {
+    padding: 4px 12px;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.status-pending {
+    background-color: var(--color-accent);
+    color: var(--color-text);
+}
+
+.status-approved {
+    background-color: var(--color-primary);
+    color: white;
+}
+
+.status-denied {
+    background-color: var(--color-error);
+    color: white;
+}
+
+.applications-error {
+    color: var(--color-error);
+    font-weight: 600;
+}

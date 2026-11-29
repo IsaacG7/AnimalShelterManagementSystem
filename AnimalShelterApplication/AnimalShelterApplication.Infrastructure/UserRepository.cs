@@ -1,4 +1,5 @@
 ﻿using AnimalShelterApplication.Application.Interfaces;
+using AnimalShelterApplication.Domain.Enums;
 using AnimalShelterApplication.Domain.Models;
 using AnimalShelterApplication.Infrastructure.Data;
 using AnimalShelterApplication.Infrastructure.Data.Entities;
@@ -55,6 +56,14 @@ namespace AnimalShelterApplication.Infrastructure
             }
 
             return userEntity.UserId;
+        }
+
+        public async Task<bool> IsAdminAsync(string clerkUserId)
+        {
+            // true only if a user with this clerk id exists and is in the admin group
+            return await _dbContext.Users
+                .AsNoTracking()
+                .AnyAsync(u => u.ClerkUserId == clerkUserId && u.UserGroup == UserGroup.Admin);
         }
 
         private UserEntity MapDomainUserToEntity(User user)
