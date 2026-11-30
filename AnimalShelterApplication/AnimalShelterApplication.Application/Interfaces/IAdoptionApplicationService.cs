@@ -1,4 +1,5 @@
-﻿using AnimalShelterApplication.Domain.Models;
+﻿using AnimalShelterApplication.Domain.Enums;
+using AnimalShelterApplication.Domain.Models;
 
 namespace AnimalShelterApplication.Application.Interfaces
 {
@@ -9,5 +10,9 @@ namespace AnimalShelterApplication.Application.Interfaces
         Task<bool> HasAlreadyAppliedAsync(string clerkUserId, int animalId);
 
         Task<List<AdoptionApplication>> GetUserApplicationsAsync(string clerkUserId);
+        Task<List<AdoptionApplication>> GetAllApplicationsAsync();
+
+        Task<bool> UpdateApplicationStatusAsync(int applicationId, AdptApplicationStatus status);
+        Task<bool> DeleteApplicationAsync(int applicationId);
     }
 }

@@ -13,7 +13,7 @@ namespace AnimalShelterApplication.Domain.Models
 
         // only filled in when we read applications back so the page can show the animal name
         public string AnimalName { get; set; }
-
+        public User Applicant { get; set; }
         public AdptApplicationStatus ApplicationStatus { get; set; }
         public DateOnly ApplicationSubmissionDate { get; set; }
         public int YearsOfPetExperience { get; set; }

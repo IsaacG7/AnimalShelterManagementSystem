@@ -14,11 +14,12 @@ namespace AnimalShelterApplication.Server.Controllers
     {
         private readonly IUserService _userService;
         private readonly IAnimalService _animalService;
-
-        public AdminController(IUserService userService, IAnimalService animalService)
+        private readonly IAdoptionApplicationService _applicationService;
+        public AdminController(IUserService userService, IAnimalService animalService, IAdoptionApplicationService applicationService)
         {
             _userService = userService;
             _animalService = animalService;
+            _applicationService = applicationService;
         }
 
 
@@ -30,7 +31,58 @@ namespace AnimalShelterApplication.Server.Controllers
             var isAdmin = await IsCurrentUserAdminAsync();
             return Ok(isAdmin);
         }
+        [HttpGet("Applications")]
+        public async Task<ActionResult<List<AdoptionApplication>>> GetAllApplicationsAsync()
+        {
+            if (!await IsCurrentUserAdminAsync())
+            {
+                return Forbid();
+            }
 
+            var applications = await _applicationService.GetAllApplicationsAsync();
+
+            return Ok(applications);
+        }
+
+
+        [HttpDelete("Applications/{applicationId}")]
+        public async Task<ActionResult> DeleteApplicationAsync(int applicationId)
+        {
+            if (!await IsCurrentUserAdminAsync())
+            {
+                return Forbid();
+            }
+
+            var wasDeleted = await _applicationService.DeleteApplicationAsync(applicationId);
+
+            if (wasDeleted)
+            {
+                return Ok();
+            }
+
+            return BadRequest();
+        }
+
+        [HttpPut("Applications/{applicationId}/Status")]
+        public async Task<ActionResult> UpdateApplicationStatusAsync(
+            int applicationId,
+            ApplicationStatusRequest request)
+        {
+            if (!await IsCurrentUserAdminAsync())
+            {
+                return Forbid();
+            }
+
+            var wasUpdated = await _applicationService.UpdateApplicationStatusAsync(
+                applicationId, request.Status);
+
+            if (wasUpdated)
+            {
+                return Ok();
+            }
+
+            return BadRequest();
+        }
 
         [HttpPost("Animals")]
         public async Task<ActionResult> CreateAnimalAsync(AnimalRequest request)
