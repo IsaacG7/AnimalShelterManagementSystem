@@ -16,10 +16,11 @@ function Hero({ label, title, description, buttonText, buttonLink, image, imageA
                   {description}
               </p>
 
-              <a href={buttonLink} className="hero-button">
-              {buttonText}
-              </a>
-
+              {buttonText && (
+                  <a href={buttonLink} className="hero-button">
+                      {buttonText}
+                  </a>
+              )}
           </div>
 
           {image && (
