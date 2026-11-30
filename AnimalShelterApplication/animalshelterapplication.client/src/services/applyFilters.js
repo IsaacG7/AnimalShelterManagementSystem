@@ -6,7 +6,12 @@ export function getSelectedFilters(checkBoxIds) {
 
     if (selectedFilters.length === 0 ||
         selectedFilters.length === checkBoxIds.length) {
-        return null; // No filters selected or all filters selected, return null to indicate no filtering
+
+        if (!checkBoxIds.includes('Favorite')) {
+
+            return null; // No filters selected or all filters selected, return null to indicate no filtering
+
+        }
     }
     return selectedFilters;
 }
