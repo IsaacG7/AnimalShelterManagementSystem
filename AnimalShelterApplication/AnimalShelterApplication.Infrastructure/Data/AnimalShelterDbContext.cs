@@ -1,4 +1,5 @@
-﻿
+﻿//Made by Isaac Godsey and Alexander Livingston
+
 using AnimalShelterApplication.Infrastructure.Data.Entities;
 using Microsoft.EntityFrameworkCore;
 

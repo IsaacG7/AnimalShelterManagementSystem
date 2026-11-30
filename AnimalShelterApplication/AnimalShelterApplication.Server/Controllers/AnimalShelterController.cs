@@ -1,3 +1,4 @@
+//Made by Isaac Godsey and Alexander Livingston
 
 using AnimalShelterApplication.Application.Interfaces;
 using AnimalShelterApplication.Domain.Models;
