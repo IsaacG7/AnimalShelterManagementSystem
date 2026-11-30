@@ -85,6 +85,7 @@ function Home() {
                             description={`${animal.species} | ${animal.breed} | ${animal.gender}`}
                             buttonText="See Our Animals!"
                             onAction={() => navigate('/Adopt')}
+                            imageUrl={animal.imageUrl}
                         />
                     ))}
 

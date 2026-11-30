@@ -9,7 +9,7 @@ export async function getNAnimals(n) {
 
     //Only include animals who are available for adoption
     const adoptableAnimals = animals.filter(
-        animal => animal.status === 0
+        animal => animal.status === "Available"
     );
 
     //Randomize the adoptable animals
