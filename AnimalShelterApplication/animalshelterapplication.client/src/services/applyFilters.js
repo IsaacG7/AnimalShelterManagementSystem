@@ -1,3 +1,4 @@
+//Made by Isaac Godsey and Alexander Livingston
 export function getSelectedFilters(checkBoxIds) {
     const selectedFilters = checkBoxIds
         .map(id => document.getElementById(id))

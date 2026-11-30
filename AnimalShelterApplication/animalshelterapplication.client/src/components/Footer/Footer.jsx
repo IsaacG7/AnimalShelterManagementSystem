@@ -1,6 +1,6 @@
 import './Footer.css'
 
-function Footer({ footerTitle3, footerText3 }) {
+function Footer() {
   return (
       <footer className="Footer">
 
@@ -9,13 +9,8 @@ function Footer({ footerTitle3, footerText3 }) {
               <h3>Animal Shelter</h3>
 
               <p>
-                  Disclaimer: This is a place to provide disclaimers<br />
-                  Disclaimer EX1: 
-              </p>
-
-              <p>
                   Contact: EmailEX@Yahoo.com
-                  (777)-777-7777
+                  (901)555-0101
               </p>
 
               <p>
@@ -36,8 +31,10 @@ function Footer({ footerTitle3, footerText3 }) {
 
           <div className="Footer-Column">
 
-              <h3>{footerTitle3}</h3>
-              <p>{footerText3}</p>
+              <h3>Disclaimer</h3>
+              <p>This is a finctional animal shelter created for a class project.</p>
+              <p>No animals displayed on this site are eligible for real adoption.</p>
+              <p>Any services displayed on this site are not available.</p>
 
           </div>
 

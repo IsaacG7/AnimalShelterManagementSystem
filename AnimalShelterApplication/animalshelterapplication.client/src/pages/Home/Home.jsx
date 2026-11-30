@@ -94,10 +94,7 @@ function Home() {
 
             )}
 
-            <Footer
-                footerTitle3="title 3"
-                footerText3="description"
-            />
+            <Footer />
         
         </main>
     );

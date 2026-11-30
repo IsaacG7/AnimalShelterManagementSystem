@@ -1,4 +1,4 @@
-
+//Made by Isaac Godsey and Alexander Livingston
 import './Adopt.css';
 import Card from '../../components/Card/Card';
 import SearchBar from '../../components/SearchBar/SearchBar';
@@ -29,6 +29,7 @@ function Adopt() {
     const [isAnimalModalOpen, setIsAnimalModalOpen] = useState(false);
     const [isAdoptionModalOpen, setIsAdoptionModalOpen] = useState(false);
     const [displayAnimal, setDisplayAnimal] = useState(null);
+    const [searchTerm, setSearchTerm] = useState('');
 
     useEffect(() => {
         async function fetchAnimals() {
@@ -80,6 +81,12 @@ function Adopt() {
             window.removeEventListener('favorites-updated', fetchFavorites);
         };
     }, [isSignedIn, getToken]);
+
+    // Re-run filters + search whenever the search text or underlying data changes
+    useEffect(() => {
+        applyFilters();
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [searchTerm, animals, favoriteAnimalIds]);
 
     // Update favorite state immediately when the modal changes it
     function handleFavoriteChange(animalId, isFavorite) {
@@ -140,6 +147,17 @@ function Adopt() {
             filteredAnimals = filterBySize(filteredAnimals, selectedSizes);
         }
 
+        const term = searchTerm.trim().toLowerCase();
+
+        if (term) {
+
+            filteredAnimals = filteredAnimals.filter(animal =>
+                    animal.name?.toLowerCase().includes(term) ||
+                    animal.breed?.toLowerCase().includes(term)
+            );
+
+        }
+
         setDisplayAnimals(filteredAnimals);
     }
 
@@ -154,7 +172,7 @@ function Adopt() {
 
     return (
         <main className="Adopt">
-            <SearchBar />
+            <SearchBar value={searchTerm} onChange={setSearchTerm} />
 
             <div className="adopt-content">
                 <AnimalFilters onFilterChange={applyFilters} />
@@ -165,7 +183,7 @@ function Adopt() {
                     ) : error ? (
                         <p>{error}</p>
                     ) : animals.length === 0 ? (
-                        <p>No Animals are currently available for adoption.</p>
+                        <p>No Animals are currently available for adoption or no animals match your search/filters.</p>
                     ) : (
                         <div className="animal-list">
                             {displayAnimals.map(displayAnimal => (
