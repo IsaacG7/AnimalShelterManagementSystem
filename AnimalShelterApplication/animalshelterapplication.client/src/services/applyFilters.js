@@ -11,6 +11,10 @@ export function getSelectedFilters(checkBoxIds) {
     return selectedFilters;
 }
 
+export function filterByFavorite(animals, favoriteAnimals) {
+    return animals.filter(animal => favoriteAnimals.includes(animal.id));
+}
+
 export function filterByGender(animals, genders) {
     return animals.filter(animal => genders.includes(animal.gender));
 }
