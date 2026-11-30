@@ -128,6 +128,7 @@ function Adopt() {
                                 buttonText="Meet Me"
                                 onAction={() => handleAnimalClick(displayAnimal)}
                                 imageUrl={displayAnimal.imageUrl}
+                                status={displayAnimal.status}
                             />
                         ))}
                     </div>
