@@ -4,8 +4,11 @@ export function getSelectedFilters(checkBoxIds) {
         .filter(checkbox => checkbox && checkbox.checked)
         .map(checkbox => checkbox.value);
 
-    if (selectedFilters.length === 0 ||
-        selectedFilters.length === checkBoxIds.length) {
+    if (selectedFilters.length === 0) {
+        return null;
+    }
+
+    if (selectedFilters.length === checkBoxIds.length) {
 
         if (!checkBoxIds.includes('Favorite')) {
 
@@ -17,7 +20,7 @@ export function getSelectedFilters(checkBoxIds) {
 }
 
 export function filterByFavorite(animals, favoriteAnimals) {
-    return animals.filter(animal => favoriteAnimals.includes(animal.id));
+      return animals.filter(animal => favoriteAnimals.includes(animal.id));
 }
 
 export function filterByGender(animals, genders) {
