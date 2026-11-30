@@ -10,7 +10,8 @@ import {
     filterByGender,
     filterBySpecies,
     filterByAge,
-    filterBySize
+    filterBySize,
+    filterByFavorite
 } from '../../services/applyFilters';
 import { getAnimals } from '../../services/getAnimals';
 import { getMyFavoriteAnimals } from '../../services/FavoriteAnimalsService';
@@ -102,6 +103,13 @@ function Adopt() {
         const selectedGenders = getSelectedFilters(['gender-male', 'gender-female']);
         const selectedAges = getSelectedFilters(['age-young', 'age-adult', 'age-senior']);
         const selectedSizes = getSelectedFilters(['size-small', 'size-medium', 'size-large']);
+        const selectedFavorites = getSelectedFilters(['Favorite']);
+
+        if (selectedFavorites) {
+
+            filteredAnimals = filterByFavorite(filteredAnimals, Array.from(favoriteAnimalIds));
+
+        }
 
         if (selectedSpecies) {
             filteredAnimals = filterBySpecies(filteredAnimals, selectedSpecies);
