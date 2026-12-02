@@ -28,5 +28,7 @@ public class AnimalShelterDbContext : DbContext
 
     // stores the animals that users have favorited
     public DbSet<FavoritedAnimalsEntity> FavoritedAnimals { get; set; }
+    public DbSet<VolunteerEventEntity> VolunteerEvents { get; set; }
+
 
 }

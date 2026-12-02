@@ -34,6 +34,10 @@ builder.Services.AddScoped<IAdoptionApplicationRepository, AdoptionApplicationRe
 builder.Services.AddScoped<IFavoritedAnimalsService, FavoritedAnimalsService>();
 builder.Services.AddScoped<IFavoritedAnimalsRepository, FavoritedAnimalsRepository>();
 
+builder.Services.AddScoped<IVolunteerEventRepository, VolunteerEventRepository>();
+builder.Services.AddScoped<IVolunteerEventService, VolunteerEventService>();
+
+
 builder.Services.AddDbContext<AnimalShelterDbContext>(optionsBuilder =>
 {
     optionsBuilder.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection"));
