@@ -78,3 +78,16 @@ export async function deleteApplication(applicationId, token) {
         token
     );
 }
+
+export function createEvent() {
+    return;
+}
+
+export function updateEvent() {
+    return;
+}
+
+export function deleteEvent() {
+    return;
+}
+
