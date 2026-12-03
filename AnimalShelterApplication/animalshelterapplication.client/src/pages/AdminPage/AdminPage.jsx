@@ -4,6 +4,8 @@ import { useAuth } from '@clerk/react';
 import { getIsAdmin } from '../../services/AdminService';
 import AdminAnimals from '../../components/AdminAnimals/AdminAnimals';
 import AdminApplications from '../../components/AdminApplications/AdminApplications';
+import AdminVolunteering from '../../components/AdminVolunteering/AdminVolunteering';
+
 function AdminPage() {
 
     const { getToken, isSignedIn, isLoaded } = useAuth();
