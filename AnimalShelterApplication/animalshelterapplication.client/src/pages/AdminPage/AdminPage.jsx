@@ -4,6 +4,7 @@ import { useAuth } from '@clerk/react';
 import { getIsAdmin } from '../../services/AdminService';
 import AdminAnimals from '../../components/AdminAnimals/AdminAnimals';
 import AdminApplications from '../../components/AdminApplications/AdminApplications';
+import AdminVolunteering from '../../components/AdminVolunteering/AdminVolunteering';
 function AdminPage() {
 
     const { getToken, isSignedIn, isLoaded } = useAuth();
@@ -66,11 +67,18 @@ function AdminPage() {
                                             Applications
                                         </button>
 
+                                        <button
+                                            className={`admin-tab ${activeTab === 'volunteering' ? 'active' : ''}`}
+                                            onClick={() => setActiveTab('volunteering')}>
+                                            Volunteering
+                                        </button>
+
                                     </div>
 
                                     {activeTab === 'animals' && <AdminAnimals />}
 
                                     {activeTab === 'applications' && <AdminApplications />}
+                                    {activeTab === 'volunteering' && <AdminVolunteering />}
                 </>
 
             )}
