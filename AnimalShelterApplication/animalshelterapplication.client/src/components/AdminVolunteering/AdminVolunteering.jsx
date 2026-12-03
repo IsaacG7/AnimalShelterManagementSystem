@@ -148,7 +148,6 @@ function AdminVolunteering() {
                                 <th>Title</th>
                                 <th>Starts</th>
                                 <th>Ends</th>
-                                <th>Volunteers Needed</th>
                                 <th>Actions</th>
                             </tr>
                         </thead>

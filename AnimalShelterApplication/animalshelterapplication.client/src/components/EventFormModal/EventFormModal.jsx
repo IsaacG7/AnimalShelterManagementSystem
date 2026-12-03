@@ -29,7 +29,6 @@ function EventFormModal() {
         description: event ? event.description : '',
         startDateTime: event ? toIntputvalue(event.startDateTime) : '',
         endDateTime: event ? toIntputvalue(event.endDateTime) : '',
-        volunteersNeeded: event ? event.volunteersNeeded : 1
 
     });
 
@@ -67,8 +66,7 @@ function EventFormModal() {
                 title: form.title,
                 description: form.description,
                 startDateTime: new Date(form.startDateTime).toISOString(),
-                endDateTime: new Date(form.endDateTime).toISOString(),
-                volunteersNeeded: form.volunteersNeeded
+                endDateTime: new Date(form.endDateTime).toISOString()
 
             };
 
@@ -149,21 +147,6 @@ function EventFormModal() {
 
                         </div>
 
-                        <div className="event-form-field">
-
-                            <label htmlFor="eventVolunteersNeeded">Volunteers Needed</label>
-                            <input
-                                id="eventVolunteersNeeded"
-                                name="volunteersNeeded"
-                                type="number"
-                                min="1"
-                                step="1"
-                                value={form.volunteersNeeded}
-                                onChange={handleChange}
-                                required
-                            />
-
-                        </div>
 
                         <div className="event-form-field">
 
