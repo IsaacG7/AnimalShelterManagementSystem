@@ -20,7 +20,7 @@ function toIntputvalue(dateString) {
 }
 
 //one form for both adding and editing events. If event is null, the form is adding a new one. Otherwise it is editing an existing one.
-function EventFormModal() {
+function EventFormModal({ event, onSaved, onClose }) {
     const { getToken } = useAuth();
 
     //start with the values of the event being edited or with empty values for a new event
