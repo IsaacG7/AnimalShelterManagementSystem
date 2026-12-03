@@ -112,7 +112,7 @@ function EventFormModal({ event, onSaved, onClose }) {
                                 name="title"
                                 type="text"
                                 maxLength="100"
-                                value={form.title}
+                                value={form.name}
                                 onChange={handleChange}
                                 required
                             />
@@ -126,7 +126,7 @@ function EventFormModal({ event, onSaved, onClose }) {
                                 id="eventStartDateTime"
                                 name="startDateTime"
                                 type="datetime-local"
-                                value={form.startDateTime}
+                                value={form.startDate}
                                 onChange={handleChange}
                                 required
                             />
@@ -140,7 +140,7 @@ function EventFormModal({ event, onSaved, onClose }) {
                                 id="eventEndDateTime"
                                 name="endDateTime"
                                 type="datetime-local"
-                                value={form.endDateTime}
+                                value={form.endDate}
                                 onChange={handleChange}
                                 required
                             />
