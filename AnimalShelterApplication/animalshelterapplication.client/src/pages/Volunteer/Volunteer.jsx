@@ -3,6 +3,7 @@ import Card from '../../components/Card/Card';
 import Hero from '../../components/Hero/Hero';
 import image from '../../assets/images.jpg';
 import Footer from '../../components/Footer/Footer';
+import EventsDisplay from '../../components/EventsDisplay/EventsDisplay';
 function Volunteer() {
   return (
 
@@ -20,16 +21,18 @@ function Volunteer() {
           <section className="volunteer-start" id="get-started">
 
               <Card
-                  title="How it works"
+                  title="How how to become a Volunteer"
                   description="1. Email us  2. Attend a 1-hour orientation  3. Start your first shift"
                   buttonText="Volunteer with us"
                   onAction={() =>
-                      (window.location.href = 'mailto:vlunteer@example.org?subject=Volunteer%20Interest')
+                      (window.location.href = 'mailto:animalsheltergl@gmail.com?subject=Volunteer%20Interest')
                   }
               />
 
 
           </section>
+
+          <EventsDisplay/>
 
           <Footer />
 
