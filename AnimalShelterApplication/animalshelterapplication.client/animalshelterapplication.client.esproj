@@ -13,8 +13,5 @@
     <Folder Include="src\components\AnimalFilters\" />
     <Folder Include="src\components\AnimalModal\" />
     <Folder Include="src\components\ContactSection\" />
-    <Folder Include="src\components\AdminVolunteering\" />
-    <Folder Include="src\components\EventFormModal\" />
-    <Folder Include="src\components\EventsDisplay\" />
   </ItemGroup>
 </Project>
