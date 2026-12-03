@@ -4,7 +4,22 @@ import { useAuth } from '@clerk/react';
 import { getAllEvents } from '../../services/EventService';
 import { deleteVolunteerEvent } from '../../services/AdminService';
 import EventFormModal from '../EventFormModal/EventFormModal';
-import { formatDateTime } from '../../services/EventService';
+
+// turns an ISO date string into something readable like "Sat, Dec 6, 2026, 9:00 AM"
+function formatDateTime(value) {
+    if (!value) {
+        return '';
+    }
+
+    return new Date(value).toLocaleString([], {
+        weekday: 'short',
+        month: 'short',
+        day: 'numeric',
+        year: 'numeric',
+        hour: 'numeric',
+        minute: '2-digit'
+    });
+}
 
 function AdminVolunteering() {
     const { getToken } = useAuth();
