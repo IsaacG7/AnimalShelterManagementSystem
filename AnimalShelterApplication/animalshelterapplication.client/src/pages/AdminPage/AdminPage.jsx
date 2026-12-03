@@ -66,11 +66,19 @@ function AdminPage() {
                                             Applications
                                         </button>
 
+                                        <button
+                                            className={`admin-tab ${activeTab === 'events' ? 'active' : ''}`}
+                                            onClick={() => setActiveTab('events')}>
+                                            Events  
+                                        </button>
+
                                     </div>
 
                                     {activeTab === 'animals' && <AdminAnimals />}
 
                                     {activeTab === 'applications' && <AdminApplications />}
+
+                                    {activeTab === 'events' && <AdminVolunteering />}
                 </>
 
             )}
