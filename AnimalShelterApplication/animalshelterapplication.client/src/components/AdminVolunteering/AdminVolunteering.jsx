@@ -46,7 +46,7 @@ function AdminVolunteering() {
 
                 // soonest event first
                 const sorted = [...data].sort(
-                    (a, b) => new Date(a.startDateTime) - new Date(b.startDateTime)
+                    (a, b) => new Date(a.startDate) - new Date(b.startDate)
                 );
 
                 setEvents(sorted);
@@ -88,7 +88,7 @@ function AdminVolunteering() {
 
         //deleting cannot be undone so recieving confirmation
         const confirmed = window.confirm(
-            `Are you sure you want to delete the event "${event.title}"? This action cannot be undone.`
+            `Are you sure you want to delete the event "${event.name}"? This action cannot be undone.`
         );
 
         if (!confirmed) {
@@ -101,12 +101,12 @@ function AdminVolunteering() {
         try {
 
             const token = await getToken();
-            await deleteVolunteerEvent(event.eventId, token);
+            await deleteVolunteerEvent(event.id, token);
             reloadEvents();
 
         } catch (error) {
             console.error(error);
-            setActionError(`Unable to delete the event "${event.title}".`);
+            setActionError(`Unable to delete the event "${event.name}".`);
         }
 
     }
@@ -156,16 +156,16 @@ function AdminVolunteering() {
 
                             {events.map(event => (
 
-                                <tr key={event.eventId}>
+                                <tr key={event.id}>
 
                                     <td>
-                                        <strong>{event.title}</strong>
+                                        <strong>{event.name}</strong>
                                         {event.description && (
                                             <p className="admin-events-description">{event.description}</p>
                                         )}
                                     </td>
-                                    <td>{formatDateTime(event.startDateTime)}</td>
-                                    <td>{formatDateTime(event.endDateTime)}</td>
+                                    <td>{formatDateTime(event.startDate)}</td>
+                                    <td>{formatDateTime(event.endDate)}</td>
 
                                     <td>
                                         <div className="admin-actions">

@@ -25,10 +25,10 @@ function EventFormModal({ event, onSaved, onClose }) {
 
     //start with the values of the event being edited or with empty values for a new event
     const [form, setForm] = useState({
-        title: event ? event.title : '',
+        name: event ? event.name : '',
         description: event ? event.description : '',
-        startDateTime: event ? toIntputvalue(event.startDateTime) : '',
-        endDateTime: event ? toIntputvalue(event.endDateTime) : '',
+        startDate: event ? toIntputvalue(event.startDate) : '',
+        endDate: event ? toIntputvalue(event.endDate) : '',
 
     });
 
@@ -48,7 +48,7 @@ function EventFormModal({ event, onSaved, onClose }) {
         setError('');
 
         // the browser cannot compare the two times for us so we check here
-        if (new Date(form.endDateTime) <= new Date(form.startDateTime)) {
+        if (new Date(form.endDate) <= new Date(form.startDate)) {
             setError('The end time must be after the start time.');
             return;
         }
@@ -63,16 +63,16 @@ function EventFormModal({ event, onSaved, onClose }) {
             //the server gets ull date string and not the form format
             const payload = {
 
-                title: form.title,
+                name: form.name,
                 description: form.description,
-                startDateTime: new Date(form.startDateTime).toISOString(),
-                endDateTime: new Date(form.endDateTime).toISOString()
+                startDate: new Date(form.startDate).toISOString(),
+                endDate: new Date(form.endDate).toISOString()
 
             };
 
             if (event) {
 
-                await updateVolunteerEvent(event.eventId, payload, token);
+                await updateVolunteerEvent(event.id, payload, token);
 
             } else {
                 await createVolunteerEvent(payload, token);
