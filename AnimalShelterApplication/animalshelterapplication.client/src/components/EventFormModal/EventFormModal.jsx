@@ -1,7 +1,7 @@
 import './EventFormModal.css'; 
 import { useState } from 'react'; 
 import { useAuth } from '@clerk/react';
-import { createEvent, updateEvent } from '../../services/AdminService'; 
+import { createVolunteerEvent, updateVolunteerEvent } from '../../services/AdminService'; 
 
 //A datetime-tool input needs "yyyy-mm-ddthh:mm" in the local time zone
 //so we conver the date from the server into that shape
@@ -74,10 +74,10 @@ function EventFormModal() {
 
             if (event) {
 
-                await updateEvent(event.eventId, payload, token);
+                await updateVolunteerEvent(event.eventId, payload, token);
 
             } else {
-                await createEvent(payload, token);
+                await createVolunteerEvent(payload, token);
             }
 
             onSaved();

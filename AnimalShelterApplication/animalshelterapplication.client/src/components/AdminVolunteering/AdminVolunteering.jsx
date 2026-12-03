@@ -1,8 +1,8 @@
 import './AdminVolunteering.css';
 import { useEffect, useState } from 'react';
 import { useAuth } from '@clerk/react';
-import { getEvents } from '../../services/getEvents';
-import { deleteEvent } from '../../services/AdminService';
+import { getAllEvents } from '../../services/EventService';
+import { deleteVolunteerEvent } from '../../services/AdminService';
 import EventFormModal from '../EventFormModal/EventFormModal';
 import { formatDateTime } from '../../services/EventService';
 
@@ -26,7 +26,7 @@ function AdminVolunteering() {
     useEffect(() => {
         async function fetchEvents() {
             try {
-                const data = await getEvents();
+                const data = await getAllEvents();
 
                 // soonest event first
                 const sorted = [...data].sort(
@@ -85,7 +85,7 @@ function AdminVolunteering() {
         try {
 
             const token = await getToken();
-            await deleteEvent(event.id, token);
+            await deleteVolunteerEvent(event.eventId, token);
             reloadEvents();
 
         } catch (error) {
@@ -151,7 +151,6 @@ function AdminVolunteering() {
                                     </td>
                                     <td>{formatDateTime(event.startDateTime)}</td>
                                     <td>{formatDateTime(event.endDateTime)}</td>
-                                    <td>{event.volunteersNeeded}</td>
 
                                     <td>
                                         <div className="admin-actions">
