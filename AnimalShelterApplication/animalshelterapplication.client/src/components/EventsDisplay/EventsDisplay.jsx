@@ -1,4 +1,4 @@
-import './Eventsdisplay.css';
+import './EventsDisplay.css';
 import { useEffect, useState } from 'react';
 import { getAllEvents } from '../../services/EventService';
 import Card from '../../components/Card/Card';
