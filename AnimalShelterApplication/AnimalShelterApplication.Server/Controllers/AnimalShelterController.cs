@@ -1,3 +1,4 @@
+//Made by Isaac Godsey and Alexander Livingston
 
 using AnimalShelterApplication.Application.Interfaces;
 using AnimalShelterApplication.Domain.Models;
@@ -15,17 +16,21 @@ namespace AnimalShelterApplication.Server.Controllers
         private readonly IUserService _userService;
         private readonly IAdoptionApplicationService _applicationService;
         private readonly IFavoritedAnimalsService _favoriteService;
+        private readonly IVolunteerEventService _volunteerEventService;
 
         public AnimalShelterController(
             IAnimalService animalService,
             IUserService user,
             IAdoptionApplicationService applicationService,
-            IFavoritedAnimalsService favoriteService)
+            IFavoritedAnimalsService favoriteService,
+            IVolunteerEventService volunteerService
+            )
         {
             _animalService = animalService;
             _userService = user;
             _applicationService = applicationService;
             _favoriteService = favoriteService;
+            _volunteerEventService = volunteerService;
         }
 
 
@@ -185,6 +190,20 @@ namespace AnimalShelterApplication.Server.Controllers
             return Ok(animals);
         }
 
+        [HttpGet("Events")]
+        public async Task<ActionResult<List<VolunteerEvent>>> GetEventsAsync()
+        {
+            var events = await _volunteerEventService.GetAllEventsAsync();
+
+            if(events != null)
+            {
+                return Ok(events);
+            }
+            else
+            {
+                return BadRequest();
+            }
+        }
 
         private User MapToUser(NewUser newUser)
         {

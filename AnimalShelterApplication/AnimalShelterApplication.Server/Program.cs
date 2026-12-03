@@ -1,4 +1,4 @@
-
+//Made by Isaac Godsey and Alexander Livingston
 using AnimalShelterApplication.Application;
 using AnimalShelterApplication.Application.Interfaces;
 using AnimalShelterApplication.Infrastructure;
@@ -33,6 +33,10 @@ builder.Services.AddScoped<IAdoptionApplicationRepository, AdoptionApplicationRe
 // favorites services and repositories
 builder.Services.AddScoped<IFavoritedAnimalsService, FavoritedAnimalsService>();
 builder.Services.AddScoped<IFavoritedAnimalsRepository, FavoritedAnimalsRepository>();
+
+builder.Services.AddScoped<IVolunteerEventRepository, VolunteerEventRepository>();
+builder.Services.AddScoped<IVolunteerEventService, VolunteerEventService>();
+
 
 builder.Services.AddDbContext<AnimalShelterDbContext>(optionsBuilder =>
 {

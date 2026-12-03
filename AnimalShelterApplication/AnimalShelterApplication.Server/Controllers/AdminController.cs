@@ -1,4 +1,6 @@
-﻿using AnimalShelterApplication.Application.Interfaces;
+﻿//Made by Isaac Godsey and Alexander Livingston
+
+using AnimalShelterApplication.Application.Interfaces;
 using AnimalShelterApplication.Domain.Models;
 using AnimalShelterApplication.Server.DTOs;
 using Microsoft.AspNetCore.Authorization;
@@ -15,11 +17,15 @@ namespace AnimalShelterApplication.Server.Controllers
         private readonly IUserService _userService;
         private readonly IAnimalService _animalService;
         private readonly IAdoptionApplicationService _applicationService;
-        public AdminController(IUserService userService, IAnimalService animalService, IAdoptionApplicationService applicationService)
+        private readonly IVolunteerEventService _volunteerEventService;
+
+
+        public AdminController(IUserService userService, IAnimalService animalService, IAdoptionApplicationService applicationService, IVolunteerEventService eventService)
         {
             _userService = userService;
             _animalService = animalService;
             _applicationService = applicationService;
+            _volunteerEventService = eventService;
         }
 
 
@@ -31,6 +37,78 @@ namespace AnimalShelterApplication.Server.Controllers
             var isAdmin = await IsCurrentUserAdminAsync();
             return Ok(isAdmin);
         }
+
+
+
+        // Volunteer Event endpoints ------------------------------------------------------
+
+        [HttpDelete("Events/{eventId}")]
+        public async Task<ActionResult> DeleteEventAsync(int eventId)
+        {
+            if (!await IsCurrentUserAdminAsync())
+            {
+                return Forbid();
+            }
+
+            var wasDeleted = await _volunteerEventService.DeleteEventAsync(eventId);
+
+            if (wasDeleted)
+            {
+                return Ok();
+            }
+
+            return BadRequest();
+        }
+
+        [HttpPut("Events/{eventId}")]
+        public async Task<ActionResult> UpdateEventAsync(VolunteerEvent vEvent)
+        {
+            if (!await IsCurrentUserAdminAsync())
+            {
+                return Forbid();
+            }
+
+            var wasUpdated = await _volunteerEventService.UpdateEventAsyc(vEvent);
+
+            if (wasUpdated)
+            {
+                return Ok();
+            }
+            else
+            {
+                return BadRequest();
+            }
+        }
+
+        [HttpPost("Events")]
+        public async Task<ActionResult> CreateEventAsync(VolunteerEvent vEvent)
+        {
+            if (!await IsCurrentUserAdminAsync())
+            {
+                return Forbid();
+            }
+
+            var wasCreated = await _volunteerEventService.CreateEventAsync(vEvent);
+
+            if (wasCreated)
+            {
+                return Ok();
+            }
+            else
+            {
+                return BadRequest();
+            }
+        }
+
+
+        //---------------------------------------------------------------------------------
+
+
+
+
+
+
+        // Application endpoints ------------------------------------------------------
         [HttpGet("Applications")]
         public async Task<ActionResult<List<AdoptionApplication>>> GetAllApplicationsAsync()
         {
@@ -83,7 +161,11 @@ namespace AnimalShelterApplication.Server.Controllers
 
             return BadRequest();
         }
+        // -------------------------------------------------------------------------------
 
+
+
+        //Animal endpoints ---------------------------------------------------------------
         [HttpPost("Animals")]
         public async Task<ActionResult> CreateAnimalAsync(AnimalRequest request)
         {
@@ -170,6 +252,10 @@ namespace AnimalShelterApplication.Server.Controllers
                 return BadRequest();
             }
         }
+
+        //-------------------------------------------------------------------------
+
+
 
 
         // every admin endpoint calls this first

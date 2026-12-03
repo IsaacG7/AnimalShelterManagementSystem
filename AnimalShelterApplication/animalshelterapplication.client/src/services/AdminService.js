@@ -79,4 +79,29 @@ export async function deleteApplication(applicationId, token) {
     );
 }
 
+// ----------------------- Volunteer event functions
+export async function deleteVolunteerEvent(eventId, token) {
+    return await sendAdminRequest(
+        `/api/Admin/Events/${eventId}`,
+        'DELETE',
+        token
+    );
+}
 
+export async function createVolunteerEvent(event, token) {
+    return await sendAdminRequest(
+        `/api/Admin/Events`,
+        'POST',
+        token,
+        event
+
+    );
+}
+export async function updateVolunteerEvent(eventId, event, token) {
+    return await sendAdminRequest(
+        `/api/Admin/Events/${eventId}`,
+        'PUT',
+        token,
+        event
+    );
+}

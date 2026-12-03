@@ -1,4 +1,5 @@
-﻿
+﻿//Made by Isaac Godsey and Alexander Livingston
+
 using AnimalShelterApplication.Infrastructure.Data.Entities;
 using Microsoft.EntityFrameworkCore;
 
@@ -27,5 +28,7 @@ public class AnimalShelterDbContext : DbContext
 
     // stores the animals that users have favorited
     public DbSet<FavoritedAnimalsEntity> FavoritedAnimals { get; set; }
+    public DbSet<VolunteerEventEntity> VolunteerEvents { get; set; }
+
 
 }

@@ -1,4 +1,6 @@
-﻿using AnimalShelterApplication.Application.Interfaces;
+﻿//Made by Isaac Godsey and Alexander Livingston
+
+using AnimalShelterApplication.Application.Interfaces;
 using AnimalShelterApplication.Domain.Enums;
 using AnimalShelterApplication.Domain.Models;
 
