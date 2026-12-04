@@ -1,9 +1,9 @@
+//Created by Alex Livingston and Isaac Godsey
 import './Home.css';
 import Hero from '../../components/Hero/Hero';
 import Card from '../../components/Card/Card';
 import Footer from '../../components/Footer/Footer';
 import { useNavigate } from 'react-router-dom';
-//import shelterDog from '../../assets/images.jpg';
 import HeroPhoto from '../../assets/Hero-image.jpg';
 import Carousel from '../../components/Carousel/Carousel';
 import { useEffect, useState } from 'react';
@@ -15,7 +15,7 @@ function Home() {
     const [error, setError] = useState(null);
     const [loading, setLoading] = useState(true);
 
-
+    // Load the list of animals once when the component mounts
     useEffect(() => {
         async function fetchAnimals() {
             try {
@@ -47,26 +47,9 @@ function Home() {
                 buttonLink="/Adopt"
                 image={HeroPhoto}
             />
-
-            {/*<div className="card-Container">
-
-                <Card
-                    title="Find Your Perfect Companion"
-                    description="Browse our list of animals available for adoption and find your new best friend."
-                    buttonText="View Available Pets"
-                    onAction={() => navigate('/Volunteer')}
-                    imageUrl={shelterDog}
-                />
-                <Card
-                    title="Find Your Perfect Companion"
-                    description="Browse our list of animals available for adoption and find your new best friend."
-                    buttonText="View Available Pets"
-                    onAction={() => navigate('/Volunteer')}
-                    imageUrl={shelterDog}
-                />
-
-            </div>*/}
-
+            {
+                //If there are no animals to display, show a message. Otherwise, display the list of animals in cards on a carousel.
+            }
             {loading ? (
 
                 <p>Loading animals...</p>

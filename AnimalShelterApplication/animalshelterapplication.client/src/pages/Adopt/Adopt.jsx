@@ -31,6 +31,7 @@ function Adopt() {
     const [displayAnimal, setDisplayAnimal] = useState(null);
     const [searchTerm, setSearchTerm] = useState('');
 
+    // Load the list of animals once when the component mounts
     useEffect(() => {
         async function fetchAnimals() {
             try {
@@ -103,9 +104,11 @@ function Adopt() {
         });
     }
 
+    // Apply the selected filters and search term to the list of animals
     function applyFilters() {
         let filteredAnimals = [...animals];
 
+        // Get the selected filters for each category
         const selectedSpecies = getSelectedFilters(['species-dog', 'species-cat']);
         const selectedGenders = getSelectedFilters(['gender-male', 'gender-female']);
         const selectedAges = getSelectedFilters(['age-young', 'age-adult', 'age-senior']);
@@ -178,6 +181,9 @@ function Adopt() {
                 <AnimalFilters onFilterChange={applyFilters} />
 
                 <div className="animal-content">
+                    {
+                        //If there are no animals to display, show a message. Otherwise, display the list of animals in cards.
+                    }
                     {loading ? (
                         <p>Loading animals...</p>
                     ) : error ? (
@@ -201,7 +207,9 @@ function Adopt() {
                     )}
                 </div>
             </div>
-
+            {
+                //If the animal modal is open, display it with the selected animal's details. If the adoption modal is open, display it as well.
+            }
             {isAnimalModalOpen && (
                 <AnimalModal
                     animal={displayAnimal}

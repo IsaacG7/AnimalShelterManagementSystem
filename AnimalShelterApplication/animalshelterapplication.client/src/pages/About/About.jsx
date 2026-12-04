@@ -1,3 +1,4 @@
+//Created by Alex Livingston and Isaac Godsey
 import './About.css'
 import Hero from '../../components/Hero/Hero';
 import Footer from '../../components/Footer/Footer';

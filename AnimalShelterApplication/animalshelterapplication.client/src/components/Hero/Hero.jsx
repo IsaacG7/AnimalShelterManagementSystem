@@ -1,6 +1,7 @@
+//Created by Alex Livingston and Isaac Godsey
 import "./Hero.css"
 
-
+//Hero component, displays a hero section with a label, title, description, button, and image
 function Hero({ label, title, description, buttonText, buttonLink, image, imageAlt="" }) {
   return (
 
@@ -22,7 +23,9 @@ function Hero({ label, title, description, buttonText, buttonLink, image, imageA
                   </a>
               )}
           </div>
-
+          {
+              //If an image is provided, display it in a div with the class "hero-image"
+          }
           {image && (
               <div className="hero-image">
 

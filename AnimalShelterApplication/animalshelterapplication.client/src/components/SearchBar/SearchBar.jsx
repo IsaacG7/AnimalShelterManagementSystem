@@ -1,6 +1,8 @@
 //Made by Isaac Godsey and Alexander Livingston
 import "./SearchBar.css";
 import { Search } from 'lucide-react'
+
+//SearchBar component, displays a search input with a search icon
 function SearchBar({ value, onChange }) {
     return (
 
@@ -12,6 +14,8 @@ function SearchBar({ value, onChange }) {
                 placeholder="Search for animals by name or breed..."
                 aria-label="Search for animals by name or breed"
                 value={value}
+                
+                // Handle search input changes
                 onChange={(e) => onChange(e.target.value)}
             />
 

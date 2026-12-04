@@ -20,6 +20,7 @@ export function getSelectedFilters(checkBoxIds) {
     return selectedFilters;
 }
 
+//Filter functions for the Adopt page
 export function filterByFavorite(animals, favoriteAnimals) {
       return animals.filter(animal => favoriteAnimals.includes(animal.id));
 }
@@ -32,6 +33,7 @@ export function filterBySpecies(animals, species) {
     return animals.filter(animal => species.includes(animal.species));
 }
 
+//Function to calculate the age of an animal in months based on its date of birth
 export function getAgeInMonths(birthDate) {
     const today = new Date();
     const birth = new Date(birthDate);
@@ -54,6 +56,7 @@ export function filterByAge(animals, ageRanges) {
     });
 }
 
+//Function to determine the size class of an animal based on its species and weight
 function getSizeClass(animal) {
 
     const weight = parseFloat(animal.weight);

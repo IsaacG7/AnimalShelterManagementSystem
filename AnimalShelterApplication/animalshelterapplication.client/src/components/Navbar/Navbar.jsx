@@ -1,4 +1,4 @@
-
+//Created by Alex Livingston and Isaac Godsey
 //import the styling
 import './Navbar.css';
 import { useEffect, useState } from 'react';

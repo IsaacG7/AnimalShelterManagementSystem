@@ -1,5 +1,7 @@
+//Created by Alex Livingston and Isaac Godsey
 import './Footer.css'
 
+//Footer component, displays contact information and a disclaimer
 function Footer() {
   return (
       <footer className="Footer">
